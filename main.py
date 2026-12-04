@@ -1,5 +1,6 @@
 import os
 import time
+import asyncio
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import ApplicationBuilder, CommandHandler, CallbackQueryHandler, ContextTypes
 
@@ -71,6 +72,7 @@ async def back(update: Update, context: ContextTypes.DEFAULT_TYPE):
     ]
     await query.edit_message_text("BOOYAH COIN - Main Menu", reply_markup=InlineKeyboardMarkup(keyboard))
 
+asyncio.set_event_loop(asyncio.new_event_loop())
 app = ApplicationBuilder().token(TOKEN).build()
 app.add_handler(CommandHandler("start", start))
 app.add_handler(CallbackQueryHandler(button, pattern="^(mine|balance|refer|leader|withdraw)$"))
