@@ -1,3 +1,5 @@
+from flask import Flask
+import threading, os
 import os
 import time
 import asyncio
@@ -72,6 +74,16 @@ async def back(update: Update, context: ContextTypes.DEFAULT_TYPE):
     ]
     await query.edit_message_text("BOOYAH COIN - Main Menu", reply_markup=InlineKeyboardMarkup(keyboard))
 
+web_app = Flask(__name__)
+@web_app.route('/')
+def home():
+    return "Bot is Live!"
+
+def run_web():
+    web_app.run(host='0.0.0.0', port=int(os.environ.get("PORT", 10000)))
+
+threading.Thread(target=run_web, daemon=True).start()
+    
 asyncio.set_event_loop(asyncio.new_event_loop())
 app = ApplicationBuilder().token(TOKEN).build()
 app.add_handler(CommandHandler("start", start))
